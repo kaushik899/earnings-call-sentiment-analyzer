@@ -1,0 +1,593 @@
+{
+ "full_sample": [
+  {
+   "p_hc3": {
+    "const": 0.0009,
+    "hedge_per_1k": 0.0005
+   },
+   "y": "abn_5d",
+   "x": [
+    "hedge_per_1k"
+   ],
+   "n": 188,
+   "r2": 0.0474,
+   "adj_r2": 0.0422,
+   "coef": {
+    "const": 3.699593,
+    "hedge_per_1k": -4.2755
+   },
+   "t": {
+    "const": 2.923,
+    "hedge_per_1k": -3.307
+   },
+   "p": {
+    "const": 0.0035,
+    "hedge_per_1k": 0.0009
+   },
+   "se_type": "clustered by ticker"
+  },
+  {
+   "p_hc3": {
+    "const": 0.0,
+    "hedge_per_1k": 0.0121
+   },
+   "y": "drawdown_5d_pct",
+   "x": [
+    "hedge_per_1k"
+   ],
+   "n": 188,
+   "r2": 0.0292,
+   "adj_r2": 0.0239,
+   "coef": {
+    "const": -2.196688,
+    "hedge_per_1k": -1.807914
+   },
+   "t": {
+    "const": -5.108,
+    "hedge_per_1k": -4.835
+   },
+   "p": {
+    "const": 0.0,
+    "hedge_per_1k": 0.0
+   },
+   "se_type": "clustered by ticker"
+  },
+  {
+   "p_hc3": {
+    "const": 0.4296,
+    "sentiment": 0.6449
+   },
+   "y": "abn_5d",
+   "x": [
+    "sentiment"
+   ],
+   "n": 188,
+   "r2": 0.001,
+   "adj_r2": -0.0044,
+   "coef": {
+    "const": 2.14233,
+    "sentiment": -0.245311
+   },
+   "t": {
+    "const": 0.723,
+    "sentiment": -0.441
+   },
+   "p": {
+    "const": 0.4694,
+    "sentiment": 0.6594
+   },
+   "se_type": "clustered by ticker"
+  },
+  {
+   "p_hc3": {
+    "const": 0.531,
+    "sentiment": 0.7676
+   },
+   "y": "abn_1d",
+   "x": [
+    "sentiment"
+   ],
+   "n": 188,
+   "r2": 0.0005,
+   "adj_r2": -0.0049,
+   "coef": {
+    "const": 1.617153,
+    "sentiment": -0.146916
+   },
+   "t": {
+    "const": 0.783,
+    "sentiment": -0.384
+   },
+   "p": {
+    "const": 0.4334,
+    "sentiment": 0.701
+   },
+   "se_type": "clustered by ticker"
+  },
+  {
+   "p_hc3": {
+    "const": 0.1164,
+    "z_hedge_per_1k": 0.0016
+   },
+   "y": "abn_5d",
+   "x": [
+    "z_hedge_per_1k"
+   ],
+   "n": 188,
+   "r2": 0.0363,
+   "adj_r2": 0.0311,
+   "coef": {
+    "const": 1.051467,
+    "z_hedge_per_1k": -1.765956
+   },
+   "t": {
+    "const": 1.439,
+    "z_hedge_per_1k": -3.193
+   },
+   "p": {
+    "const": 0.15,
+    "z_hedge_per_1k": 0.0014
+   },
+   "se_type": "clustered by ticker"
+  },
+  {
+   "p_hc3": {
+    "const": 0.0,
+    "z_hedge_per_1k": 0.019
+   },
+   "y": "drawdown_5d_pct",
+   "x": [
+    "z_hedge_per_1k"
+   ],
+   "n": 188,
+   "r2": 0.0284,
+   "adj_r2": 0.0232,
+   "coef": {
+    "const": -3.31646,
+    "z_hedge_per_1k": -0.841495
+   },
+   "t": {
+    "const": -6.326,
+    "z_hedge_per_1k": -3.259
+   },
+   "p": {
+    "const": 0.0,
+    "z_hedge_per_1k": 0.0011
+   },
+   "se_type": "clustered by ticker"
+  },
+  {
+   "p_hc3": {
+    "const": 0.1349,
+    "d_sentiment": 0.163
+   },
+   "y": "abn_5d",
+   "x": [
+    "d_sentiment"
+   ],
+   "n": 178,
+   "r2": 0.0092,
+   "adj_r2": 0.0036,
+   "coef": {
+    "const": 1.045771,
+    "d_sentiment": 0.996918
+   },
+   "t": {
+    "const": 1.518,
+    "d_sentiment": 1.495
+   },
+   "p": {
+    "const": 0.129,
+    "d_sentiment": 0.135
+   },
+   "se_type": "clustered by ticker"
+  },
+  {
+   "p_hc3": {
+    "const": 0.1158,
+    "d_hedge_per_1k": 0.0047
+   },
+   "y": "abn_5d",
+   "x": [
+    "d_hedge_per_1k"
+   ],
+   "n": 178,
+   "r2": 0.0308,
+   "adj_r2": 0.0253,
+   "coef": {
+    "const": 1.090414,
+    "d_hedge_per_1k": -3.391182
+   },
+   "t": {
+    "const": 1.542,
+    "d_hedge_per_1k": -1.771
+   },
+   "p": {
+    "const": 0.1231,
+    "d_hedge_per_1k": 0.0765
+   },
+   "se_type": "clustered by ticker"
+  },
+  {
+   "p_hc3": {
+    "const": 0.1184,
+    "z_sentiment": 0.7602,
+    "z_hedge_per_1k": 0.0078,
+    "z_defensiveness": 0.0612
+   },
+   "y": "abn_5d",
+   "x": [
+    "z_sentiment",
+    "z_hedge_per_1k",
+    "z_defensiveness"
+   ],
+   "n": 188,
+   "r2": 0.0502,
+   "adj_r2": 0.0347,
+   "coef": {
+    "const": 1.051467,
+    "z_sentiment": -0.278779,
+    "z_hedge_per_1k": -1.843207,
+    "z_defensiveness": -1.07953
+   },
+   "t": {
+    "const": 1.432,
+    "z_sentiment": -0.367,
+    "z_hedge_per_1k": -2.834,
+    "z_defensiveness": -1.715
+   },
+   "p": {
+    "const": 0.1522,
+    "z_sentiment": 0.7135,
+    "z_hedge_per_1k": 0.0046,
+    "z_defensiveness": 0.0864
+   },
+   "se_type": "clustered by ticker"
+  },
+  {
+   "p_hc3": {
+    "const": 0.0,
+    "z_sentiment": 0.4897,
+    "z_hedge_per_1k": 0.0724,
+    "z_defensiveness": 0.5079
+   },
+   "y": "drawdown_5d_pct",
+   "x": [
+    "z_sentiment",
+    "z_hedge_per_1k",
+    "z_defensiveness"
+   ],
+   "n": 188,
+   "r2": 0.0339,
+   "adj_r2": 0.0181,
+   "coef": {
+    "const": -3.31646,
+    "z_sentiment": 0.305045,
+    "z_hedge_per_1k": -0.742314,
+    "z_defensiveness": -0.212998
+   },
+   "t": {
+    "const": -6.292,
+    "z_sentiment": 0.95,
+    "z_hedge_per_1k": -2.848,
+    "z_defensiveness": -0.824
+   },
+   "p": {
+    "const": 0.0,
+    "z_sentiment": 0.3419,
+    "z_hedge_per_1k": 0.0044,
+    "z_defensiveness": 0.41
+   },
+   "se_type": "clustered by ticker"
+  }
+ ],
+ "core_2019_40_calls": [
+  {
+   "p_hc3": {
+    "const": 0.0048,
+    "hedge_per_1k": 0.0062
+   },
+   "y": "abn_5d",
+   "x": [
+    "hedge_per_1k"
+   ],
+   "n": 40,
+   "r2": 0.1217,
+   "adj_r2": 0.0986,
+   "coef": {
+    "const": 5.293062,
+    "hedge_per_1k": -5.545653
+   },
+   "t": {
+    "const": 3.138,
+    "hedge_per_1k": -3.055
+   },
+   "p": {
+    "const": 0.0017,
+    "hedge_per_1k": 0.0023
+   },
+   "se_type": "clustered by ticker"
+  },
+  {
+   "p_hc3": {
+    "const": 0.5873,
+    "hedge_per_1k": 0.0008
+   },
+   "y": "drawdown_5d_pct",
+   "x": [
+    "hedge_per_1k"
+   ],
+   "n": 40,
+   "r2": 0.2429,
+   "adj_r2": 0.223,
+   "coef": {
+    "const": 0.504685,
+    "hedge_per_1k": -4.095429
+   },
+   "t": {
+    "const": 0.525,
+    "hedge_per_1k": -3.731
+   },
+   "p": {
+    "const": 0.5996,
+    "hedge_per_1k": 0.0002
+   },
+   "se_type": "clustered by ticker"
+  },
+  {
+   "p_hc3": {
+    "const": 0.5431,
+    "sentiment": 0.6095
+   },
+   "y": "abn_5d",
+   "x": [
+    "sentiment"
+   ],
+   "n": 40,
+   "r2": 0.0095,
+   "adj_r2": -0.0165,
+   "coef": {
+    "const": 3.269718,
+    "sentiment": -0.574044
+   },
+   "t": {
+    "const": 0.936,
+    "sentiment": -0.759
+   },
+   "p": {
+    "const": 0.3493,
+    "sentiment": 0.4481
+   },
+   "se_type": "clustered by ticker"
+  },
+  {
+   "p_hc3": {
+    "const": 0.6799,
+    "sentiment": 0.7167
+   },
+   "y": "abn_1d",
+   "x": [
+    "sentiment"
+   ],
+   "n": 40,
+   "r2": 0.0041,
+   "adj_r2": -0.0221,
+   "coef": {
+    "const": 1.805076,
+    "sentiment": -0.326313
+   },
+   "t": {
+    "const": 0.658,
+    "sentiment": -0.602
+   },
+   "p": {
+    "const": 0.5103,
+    "sentiment": 0.5474
+   },
+   "se_type": "clustered by ticker"
+  },
+  {
+   "p_hc3": {
+    "const": 0.0882,
+    "z_hedge_per_1k": 0.0076
+   },
+   "y": "abn_5d",
+   "x": [
+    "z_hedge_per_1k"
+   ],
+   "n": 40,
+   "r2": 0.0966,
+   "adj_r2": 0.0728,
+   "coef": {
+    "const": 1.920158,
+    "z_hedge_per_1k": -2.106349
+   },
+   "t": {
+    "const": 2.339,
+    "z_hedge_per_1k": -3.064
+   },
+   "p": {
+    "const": 0.0193,
+    "z_hedge_per_1k": 0.0022
+   },
+   "se_type": "clustered by ticker"
+  },
+  {
+   "p_hc3": {
+    "const": 0.0,
+    "z_hedge_per_1k": 0.0772
+   },
+   "y": "drawdown_5d_pct",
+   "x": [
+    "z_hedge_per_1k"
+   ],
+   "n": 40,
+   "r2": 0.096,
+   "adj_r2": 0.0722,
+   "coef": {
+    "const": -2.221134,
+    "z_hedge_per_1k": -1.097758
+   },
+   "t": {
+    "const": -4.945,
+    "z_hedge_per_1k": -1.825
+   },
+   "p": {
+    "const": 0.0,
+    "z_hedge_per_1k": 0.068
+   },
+   "se_type": "clustered by ticker"
+  },
+  {
+   "p_hc3": {
+    "const": 0.3823,
+    "d_sentiment": 0.3858
+   },
+   "y": "abn_5d",
+   "x": [
+    "d_sentiment"
+   ],
+   "n": 40,
+   "r2": 0.0239,
+   "adj_r2": -0.0018,
+   "coef": {
+    "const": 0.99676,
+    "d_sentiment": 1.168063
+   },
+   "t": {
+    "const": 1.25,
+    "d_sentiment": 0.806
+   },
+   "p": {
+    "const": 0.2114,
+    "d_sentiment": 0.4205
+   },
+   "se_type": "clustered by ticker"
+  },
+  {
+   "p_hc3": {
+    "const": 0.4143,
+    "d_hedge_per_1k": 0.0096
+   },
+   "y": "abn_5d",
+   "x": [
+    "d_hedge_per_1k"
+   ],
+   "n": 40,
+   "r2": 0.1242,
+   "adj_r2": 0.1012,
+   "coef": {
+    "const": 0.877818,
+    "d_hedge_per_1k": -4.626427
+   },
+   "t": {
+    "const": 1.056,
+    "d_hedge_per_1k": -3.376
+   },
+   "p": {
+    "const": 0.291,
+    "d_hedge_per_1k": 0.0007
+   },
+   "se_type": "clustered by ticker"
+  },
+  {
+   "p_hc3": {
+    "const": 0.0845,
+    "z_sentiment": 0.8968,
+    "z_hedge_per_1k": 0.0394,
+    "z_defensiveness": 0.5697
+   },
+   "y": "abn_5d",
+   "x": [
+    "z_sentiment",
+    "z_hedge_per_1k",
+    "z_defensiveness"
+   ],
+   "n": 40,
+   "r2": 0.1081,
+   "adj_r2": 0.0338,
+   "coef": {
+    "const": 1.942547,
+    "z_sentiment": 0.272155,
+    "z_hedge_per_1k": -2.017177,
+    "z_defensiveness": -0.578739
+   },
+   "t": {
+    "const": 2.518,
+    "z_sentiment": 0.15,
+    "z_hedge_per_1k": -2.305,
+    "z_defensiveness": -0.68
+   },
+   "p": {
+    "const": 0.0118,
+    "z_sentiment": 0.8804,
+    "z_hedge_per_1k": 0.0212,
+    "z_defensiveness": 0.4966
+   },
+   "se_type": "clustered by ticker"
+  },
+  {
+   "p_hc3": {
+    "const": 0.0,
+    "z_sentiment": 0.3072,
+    "z_hedge_per_1k": 0.1971,
+    "z_defensiveness": 0.7647
+   },
+   "y": "drawdown_5d_pct",
+   "x": [
+    "z_sentiment",
+    "z_hedge_per_1k",
+    "z_defensiveness"
+   ],
+   "n": 40,
+   "r2": 0.1458,
+   "adj_r2": 0.0746,
+   "coef": {
+    "const": -2.141413,
+    "z_sentiment": 0.932942,
+    "z_hedge_per_1k": -0.874335,
+    "z_defensiveness": -0.222031
+   },
+   "t": {
+    "const": -5.338,
+    "z_sentiment": 1.054,
+    "z_hedge_per_1k": -1.336,
+    "z_defensiveness": -0.32
+   },
+   "p": {
+    "const": 0.0,
+    "z_sentiment": 0.2919,
+    "z_hedge_per_1k": 0.1817,
+    "z_defensiveness": 0.7489
+   },
+   "se_type": "clustered by ticker"
+  }
+ ],
+ "quintiles_within_ticker": {
+  "most_hedged_n": 40,
+  "least_hedged_n": 27,
+  "most_hedged_mean_abn_5d": -2.28,
+  "least_hedged_mean_abn_5d": 3.535,
+  "most_hedged_mean_drawdown_5d": -4.718,
+  "least_hedged_mean_drawdown_5d": -1.881
+ },
+ "sample": {
+  "calls": 188,
+  "tickers": [
+   "AAPL",
+   "AMD",
+   "AMZN",
+   "ASML",
+   "CSCO",
+   "GOOGL",
+   "INTC",
+   "MSFT",
+   "MU",
+   "NVDA"
+  ],
+  "first": "2016-01-14",
+  "last": "2020-08-19",
+  "engine": "lexicon",
+  "brief_format_calls": 17
+ }
+}

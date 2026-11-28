@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Earnings Call Sentiment</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a fresco ceiling that reads earnings calls; calm, confident, a little theatrical
+   IDEA: a Renaissance sky where every earnings call is a golden star
+   PICTURE: live painted sky (WebGL clouds) with drifting gold orbs; the findings chart is a constellation
+   COLOUR and TYPE: ultramarine, fresco gold, cloud white; Cormorant Garamond display + Inter text
+   LAYOUT: full bleed cinematic bands, huge editorial headlines, one idea per screen */
+:root{--ultra:#1537c4;--deep:#0a1a5c;--night:#060e33;--gold:#f0b43c;--gold2:#ffd77a;--cloud:#f6f1e7;--ink:#0b1030;--muted:#5b6390;--line:rgba(255,255,255,.16)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--night);color:var(--cloud);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.02;margin:0;text-wrap:balance}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(5vw,18px)}
+nav{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px max(4vw,16px);transition:background .4s,backdrop-filter .4s}
+nav.solid{background:rgba(6,14,51,.72);backdrop-filter:blur(14px)}
+nav .brand{font-family:"Cormorant Garamond",serif;font-size:22px;font-weight:700;letter-spacing:.01em;text-decoration:none}
+nav .links{display:flex;gap:6px;flex-wrap:wrap}
+nav .links a{font-size:14px;text-decoration:none;padding:8px 12px;border-radius:99px;opacity:.85}
+nav .links a:hover{background:rgba(255,255,255,.12);opacity:1}
+@media(max-width:720px){nav .links a:not(.gh){display:none}}
+/* hero */
+.hero{position:relative;height:100svh;min-height:620px;overflow:hidden}
+#sky{position:absolute;inset:0;width:100%;height:100%;display:block;background:linear-gradient(180deg,#0c2fb8,#2f6be0 55%,#a9c6f2)}
+.hero .veil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,14,51,.35),rgba(6,14,51,0) 30%,rgba(6,14,51,0) 60%,var(--night) 99%)}
+.hero .copy{position:absolute;left:0;right:0;bottom:12vh;will-change:transform,opacity}
+.kick{font-size:14px;opacity:.85;margin-bottom:14px}
+.hero h1{font-size:clamp(48px,9.4vw,148px);text-transform:uppercase;font-weight:700;letter-spacing:-.01em;line-height:.9;text-shadow:0 4px 40px rgba(6,14,51,.35)}
+.hero h1 em{font-style:italic;font-weight:500;color:var(--gold2);text-transform:none}
+.hero p.lead{max-width:560px;font-size:18px;margin:22px 0 0;opacity:.92}
+.cue{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);font-size:13px;opacity:.7;animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translate(-50%,6px)}}
+/* bands */
+.band{padding:clamp(70px,10vw,150px) 0;position:relative}
+.band.light{background:var(--cloud);color:var(--ink)}
+.band.light .muted{color:var(--muted)}
+.eyebrow{font-size:14px;color:var(--gold);font-weight:600;margin-bottom:16px}
+.light .eyebrow{color:#a8700a}
+h2.big{font-size:clamp(40px,6.4vw,92px);text-transform:uppercase;font-weight:700}
+h2.big em{font-style:italic;text-transform:none;font-weight:500}
+.muted{color:rgba(246,241,231,.72)}
+.reveal{opacity:0;transform:translateY(34px);transition:opacity 1s cubic-bezier(.2,.7,.2,1),transform 1s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;margin-top:56px}
+.step{border-top:1px solid rgba(11,16,48,.22);padding-top:18px}
+.step b{display:block;font-family:"Cormorant Garamond",serif;font-size:28px;margin-bottom:6px}
+@media(max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.steps{grid-template-columns:1fr}}
+/* findings */
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:54px}
+.stat .n{font-family:"Cormorant Garamond",serif;font-size:clamp(54px,7vw,104px);line-height:.95;color:var(--gold2);font-weight:600;white-space:nowrap}
+.stat p{margin:10px 0 0;max-width:330px}
+@media(max-width:760px){.stats{grid-template-columns:1fr}}
+.constellation{position:relative;height:clamp(380px,56vw,620px);margin-top:44px;border-radius:28px;overflow:hidden;background:radial-gradient(120% 90% at 30% 10%,#173aa8 0%,#0a1a5c 50%,#060e33 100%);box-shadow:0 40px 120px rgba(0,0,0,.45)}
+.constellation canvas{position:absolute;inset:0;width:100%;height:100%;cursor:crosshair}
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:34px}
+.pill{appearance:none;border:1px solid var(--line);background:rgba(255,255,255,.06);color:inherit;font:500 14px Inter,sans-serif;padding:11px 18px;border-radius:99px;cursor:pointer;min-height:44px;transition:background .25s,border-color .25s,color .25s}
+.pill:hover{background:rgba(255,255,255,.14)}
+.pill[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:var(--ink)}
+.pill:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible{outline:2px solid var(--gold2);outline-offset:3px}
+.light .pill{border-color:rgba(11,16,48,.18);background:#fff}
+.light .pill:hover{background:#efe8da}
+.light .pill[aria-pressed=true]{background:var(--ink);color:var(--cloud);border-color:var(--ink)}
+.tip{position:absolute;pointer-events:none;background:rgba(246,241,231,.96);color:var(--ink);border-radius:14px;padding:10px 14px;font-size:13px;line-height:1.45;box-shadow:0 12px 40px rgba(0,0,0,.35);opacity:0;transition:opacity .15s;max-width:240px}
+.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:13px;margin-top:14px;opacity:.8}
+.regline{font-size:14px;margin-top:16px;opacity:.86}
+/* heat */
+.heat{margin-top:40px;display:grid;gap:6px}
+.hrow{display:grid;grid-template-columns:64px minmax(0,1fr);align-items:center;gap:10px}
+.hrow .t{font-weight:600;font-size:14px}
+.cells{display:grid;grid-template-columns:repeat(19,minmax(0,1fr));gap:4px}
+.cell{height:30px;border-radius:7px;border:0;cursor:pointer;transition:transform .2s,box-shadow .2s;padding:0}
+.cell:hover{transform:scale(1.18);box-shadow:0 6px 18px rgba(11,16,48,.3)}
+.cell.on{outline:2px solid var(--ink);outline-offset:2px}
+.scale{display:flex;align-items:center;gap:10px;font-size:13px;margin-top:16px}
+.scale i{display:block;width:180px;height:10px;border-radius:9px;background:linear-gradient(90deg,#2340b8,#9fb3e8,#f3e6c6,#f0b43c)}
+/* explorer */
+.explorer{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,3vw,44px);margin-top:46px}
+@media(max-width:900px){.explorer{grid-template-columns:1fr}}
+.card{background:#fff;border-radius:24px;padding:clamp(20px,2.6vw,34px);box-shadow:0 24px 70px rgba(11,16,48,.08)}
+.gauge{position:relative;height:150px}
+.gauge svg{width:100%;height:100%}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.chip{background:#f1ead9;border-radius:99px;padding:6px 12px;font-size:13px;font-weight:500}
+.kv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:20px}
+.kv div span{display:block;font-size:13px;color:var(--muted)}
+.kv div strong{font-size:18px}
+.bar{display:flex;height:14px;border-radius:9px;overflow:hidden;margin:8px 0 6px}
+.bar i{display:block;height:100%;transition:width .8s cubic-bezier(.2,.7,.2,1)}
+blockquote{margin:0 0 16px;padding:0 0 0 18px;border-left:2px solid var(--gold);font-family:"Cormorant Garamond",serif;font-size:21px;line-height:1.3}
+blockquote cite{display:block;font:500 13px Inter,sans-serif;color:var(--muted);margin-top:6px;font-style:normal}
+select,textarea{font:16px Inter,sans-serif;border-radius:14px;border:1px solid rgba(11,16,48,.18);padding:12px 14px;background:#fff;color:var(--ink);min-height:44px}
+details{margin-top:18px}
+summary{cursor:pointer;font-weight:600;font-size:14px;min-height:30px}
+pre{background:#0b1030;color:#e9ecff;border-radius:16px;padding:18px;font-size:12.5px;line-height:1.5;overflow:auto;max-height:420px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+/* lab */
+.lab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;margin-top:40px}
+@media(max-width:900px){.lab{grid-template-columns:1fr}}
+.lab textarea{width:100%;min-height:360px;background:rgba(255,255,255,.06);color:var(--cloud);border-color:var(--line);resize:vertical}
+.lab pre{background:rgba(0,0,0,.35);margin:0;min-height:360px;max-height:560px}
+.btn{appearance:none;border:0;background:var(--gold);color:var(--ink);font:600 15px Inter,sans-serif;padding:13px 22px;border-radius:99px;cursor:pointer;min-height:46px;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(240,180,60,.35)}
+.btn.ghost{background:transparent;color:var(--cloud);border:1px solid var(--line)}
+footer{padding:60px 0 80px;border-top:1px solid var(--line);font-size:14px}
+footer .cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px}
+@media(max-width:760px){footer .cols{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<nav id="nav">
+  <a class="brand" href="#top">Tone of Voice</a>
+  <div class="links">
+    <a href="#method">Method</a><a href="#findings">Findings</a><a href="#atlas">Atlas</a><a href="#explore">Explore</a><a href="#lab">Try it</a>
+    <a class="gh" href="https://github.com/kaushik899/earnings-call-sentiment-analyzer">GitHub</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <div class="veil"></div>
+  <div class="copy wrap" id="heroCopy">
+    <div class="kick">Earnings call sentiment analyzer · 188 calls · 10 tech companies · 2016 to 2020</div>
+    <h1>Does management <em>sound</em> nervous?</h1>
+    <p class="lead">An NLP model that reads every word of an earnings call, scores how confident or hedged management sounds, then checks whether the hedged calls were followed by falling share prices.</p>
+  </div>
+  <div class="cue">Scroll</div>
+</header>
+
+<section class="band light" id="method">
+  <div class="wrap">
+    <div class="eyebrow reveal">How it works</div>
+    <h2 class="big reveal">From transcript <em>to</em> trade signal</h2>
+    <p class="muted reveal" style="max-width:640px;font-size:18px;margin-top:22px">Analysts at long/short funds do this by hand every quarter. This pipeline does it for every call at once, with two scoring engines that fill the same JSON schema: a transparent word-list engine you can audit line by line, and a Claude engine that reads tone like a person.</p>
+    <div class="steps">
+      <div class="step reveal"><b>Parse</b>Each StreetEvents transcript is split into prepared remarks and Q&amp;A, and every turn is tagged as management, analyst or operator, with timestamps where the transcript has them.</div>
+      <div class="step reveal"><b>Score</b>Sentiment 0 to 10, tone mix, the ten hedge words, guidance direction, capex tone, Q&amp;A defensiveness, the three most cautious quotes and the biggest shift from last quarter.</div>
+      <div class="step reveal"><b>Measure</b>Returns are timed to the call: after the close means the next day reacts. Each stock is measured against the NASDAQ Composite over 1, 5 and 20 trading days.</div>
+      <div class="step reveal"><b>Test</b>OLS regressions with standard errors clustered by company (and HC3 as a check), plus a within-company quintile sort so a naturally upbeat CEO does not skew the result.</div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="findings">
+  <div class="wrap">
+    <div class="eyebrow reveal">What the data says</div>
+    <h2 class="big reveal">Hedged calls were followed by <em>weaker</em> weeks</h2>
+    <div class="stats" id="stats"></div>
+    <div class="toolbar reveal" role="group" aria-label="Sample">
+      <button class="pill" data-s="full" aria-pressed="true">All 188 calls</button>
+      <button class="pill" data-s="core" aria-pressed="false">Core sample: 2019, 40 calls</button>
+      <span style="flex:1"></span>
+      <button class="pill" data-y="abn5" aria-pressed="true">5 day excess return</button>
+      <button class="pill" data-y="dd5" aria-pressed="false">5 day drawdown</button>
+    </div>
+    <div class="constellation reveal" id="cons"><canvas id="consCanvas"></canvas><div class="tip" id="tip"></div></div>
+    <div class="legend"><span>Each star is one earnings call. Across: hedge words per 1,000 words spoken. Up and down: the stock's move versus the NASDAQ.</span></div>
+    <div class="regline" id="regline"></div>
+  </div>
+</section>
+
+<section class="band light" id="atlas">
+  <div class="wrap">
+    <div class="eyebrow reveal">The atlas</div>
+    <h2 class="big reveal">Every call, <em>every</em> quarter</h2>
+    <p class="muted reveal" style="max-width:620px;margin-top:18px">Colour is the sentiment score: deep blue is dire, gold is exuberant. Notice how the April 2020 calls cool down as COVID hits. Click any square to open that call.</p>
+    <div class="heat" id="heat"></div>
+    <div class="scale"><span>0 dire</span><i></i><span>10 exuberant</span></div>
+  </div>
+</section>
+
+<section class="band light" id="explore" style="padding-top:0">
+  <div class="wrap">
+    <div class="eyebrow reveal">Explore a call</div>
+    <h2 class="big reveal" id="exTitle">Read the room</h2>
+    <div class="row" style="margin-top:26px" id="tickers" role="group" aria-label="Company"></div>
+    <div class="row" style="margin-top:12px"><label for="dateSel" class="muted" style="font-size:14px">Call date</label><select id="dateSel"></select></div>
+    <div class="explorer">
+      <div class="card">
+        <div class="gauge"><svg viewBox="0 0 300 160" id="gauge" aria-label="Sentiment gauge"></svg></div>
+        <div class="kv" id="kv"></div>
+        <div style="margin-top:22px;font-size:13px;color:var(--muted)">Tone of management's sentences</div>
+        <div class="bar" id="toneBar"></div>
+        <div style="font-size:13px" id="toneLbl"></div>
+        <div style="margin-top:22px;font-size:13px;color:var(--muted)">Hedge words heard on the call</div>
+        <div class="chips" id="hedgeChips"></div>
+      </div>
+      <div class="card">
+        <div style="font-size:13px;color:var(--muted);margin-bottom:12px">Three most cautious phrases (15 word context)</div>
+        <div id="quotes"></div>
+        <div style="font-size:13px;color:var(--muted);margin:22px 0 6px">Biggest narrative shift vs prior quarter</div>
+        <p id="shift" style="margin:0;font-size:17px"></p>
+        <div style="font-size:13px;color:var(--muted);margin:22px 0 6px">What the stock did next (vs NASDAQ)</div>
+        <div class="kv" id="rets" style="margin-top:6px"></div>
+        <details><summary>Raw JSON, exactly the prompt's schema</summary><pre id="raw"></pre></details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="lab">
+  <div class="wrap">
+    <div class="eyebrow reveal">Try it</div>
+    <h2 class="big reveal">Paste a transcript, <em>get</em> the JSON</h2>
+    <p class="muted reveal" style="max-width:640px;margin-top:18px">This runs the word-list engine right in your browser, nothing is uploaded. Paste any earnings call (StreetEvents format gets speaker roles; plain text is treated as management speaking), or load a real one.</p>
+    <div class="row" style="margin-top:26px"><button class="btn" id="run">Analyze</button><button class="btn ghost" id="load">Load Intel, April 2020</button><button class="btn ghost" id="copy">Copy JSON</button><span id="labMsg" class="muted" style="font-size:14px"></span></div>
+    <div class="lab">
+      <textarea id="txt" aria-label="Transcript text" placeholder="Paste an earnings call transcript here..."></textarea>
+      <pre id="out" aria-live="polite">{ "waiting": "paste a transcript and press Analyze" }</pre>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap cols">
+    <div><h3 style="font-size:28px">Tone of Voice</h3><p class="muted">Built by Prashasth Kaushik Guda. Python, statsmodels, the Claude API and a lot of transcripts.</p></div>
+    <div><b>Data</b><p class="muted">Transcripts and prices from the CC0 <a href="https://huggingface.co/datasets/jlh-ibm/earnings_call">jlh-ibm/earnings_call</a> dataset: AAPL, AMD, AMZN, ASML, CSCO, GOOGL, INTC, MSFT, MU, NVDA.</p></div>
+    <div><b>Read this before quoting the numbers</b><p class="muted">Hedge words and the price drop both react to the same bad news, so this shows the market listens to tone on the day, not a tradeable forecast. Ten companies means ten clusters, so p values are indicative.</p></div>
+  </div>
+</footer>
+
+<script>
+{
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* nav + hero parallax */
+const nav=$('#nav'),heroCopy=$('#heroCopy');
+let ticking=false;
+addEventListener('scroll',()=>{if(ticking)return;ticking=true;requestAnimationFrame(()=>{const y=scrollY,h=innerHeight;nav.classList.toggle('solid',y>40);if(!reduce&&y<h){heroCopy.style.transform=`translateY(${y*-.25}px)`;heroCopy.style.opacity=String(1-y/(h*.8))}ticking=false})},{passive:true});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+$$('.reveal').forEach(el=>io.observe(el));
+
+/* painted sky: WebGL clouds + gold orbs */
+const cv=$('#sky');
+const gl=cv.getContext('webgl',{antialias:false,premultipliedAlpha:false});
+let mx=.5,my=.5;
+addEventListener('pointermove',e=>{mx=e.clientX/innerWidth;my=e.clientY/innerHeight},{passive:true});
+if(gl){
+ const vs='attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
+ const fs=`precision highp float;uniform vec2 r;uniform float t;uniform vec2 m;
+ float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+ float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
+ float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<6;i++){v+=a*n(p);p=p*2.03+vec2(1.7,9.2);a*=.5;}return v;}
+ vec3 orb(vec2 uv,vec2 c,float rad,vec3 col){float d=length(uv-c);float body=smoothstep(rad,rad-.006,d);
+   vec2 l=normalize(vec2(-.6,.7));float shade=.55+.45*dot(normalize(vec3(uv-c,sqrt(max(rad*rad-d*d,0.)))),normalize(vec3(l,.9)));
+   float glow=exp(-d*d/(rad*rad*6.))*.35;return col*shade*body+vec3(1.,.8,.4)*glow;}
+ void main(){vec2 uv=gl_FragCoord.xy/r;vec2 a=vec2(r.x/r.y,1.);vec2 q=uv*a;
+  vec3 top=vec3(.03,.13,.62),mid=vec3(.13,.39,.86),low=vec3(.68,.80,.96);
+  vec3 col=mix(low,mid,smoothstep(0.,.45,uv.y));col=mix(col,top,smoothstep(.45,1.,uv.y));
+  vec2 w=q*1.6+vec2(t*.018,0.)+(m-.5)*.08;
+  float c1=fbm(w+fbm(w*1.3+t*.01));float c2=fbm(w*2.4-vec2(t*.03,0.));
+  float cl=smoothstep(.48,.86,c1*.8+c2*.35)*(.35+.75*smoothstep(.05,.7,uv.y)*smoothstep(1.05,.45,uv.y));
+  vec3 cloudCol=mix(vec3(.96,.93,.88),vec3(1.,.86,.72),smoothstep(.6,0.,uv.y)*.6);
+  col=mix(col,cloudCol,cl*.92);
+  float s=.0;vec3 o=vec3(0.);
+  vec2 p1=vec2(.78*a.x,.62)+vec2(sin(t*.25),cos(t*.2))*.02+(m-.5)*vec2(-.04,.03);
+  vec2 p2=vec2(.62*a.x,.30)+vec2(cos(t*.18),sin(t*.22))*.015+(m-.5)*vec2(-.02,.02);
+  vec2 p3=vec2(.92*a.x,.24)+vec2(sin(t*.3),cos(t*.27))*.012+(m-.5)*vec2(-.06,.04);
+  float pt=step(r.x,r.y);p1.y+=pt*.18;p1.x-=pt*.12;p2.y+=pt*.52;p3.y+=pt*.6;
+  vec3 g=vec3(.98,.70,.18);
+  vec3 O1=orb(q,p1,.085,g);vec3 O2=orb(q,p2,.045,g);vec3 O3=orb(q,p3,.03,g);
+  float b1=smoothstep(.085,.079,length(q-p1)),b2=smoothstep(.045,.039,length(q-p2)),b3=smoothstep(.03,.024,length(q-p3));
+  col=mix(col,O1,b1)+O1*(1.-b1);col=mix(col,O2,b2)+O2*(1.-b2)*.7;col=mix(col,O3,b3)+O3*(1.-b3)*.6;
+  col+=(h(gl_FragCoord.xy+t)-.5)*.025;
+  gl_FragColor=vec4(col,1.);}`;
+ const sh=(type,src)=>{const s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);return s};
+ const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,vs));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(pr);
+ if(gl.getProgramParameter(pr,gl.LINK_STATUS)){
+  gl.useProgram(pr);const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
+  const loc=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
+  const ur=gl.getUniformLocation(pr,'r'),ut=gl.getUniformLocation(pr,'t'),um=gl.getUniformLocation(pr,'m');
+  const fit=()=>{const d=Math.min(devicePixelRatio||1,1.5);cv.width=cv.clientWidth*d*.75;cv.height=cv.clientHeight*d*.75;gl.viewport(0,0,cv.width,cv.height)};
+  fit();new ResizeObserver(fit).observe(cv);
+  let vis=true;new IntersectionObserver(e=>{vis=e[0].isIntersecting}).observe(cv);
+  let sm=[.5,.5];const t0=performance.now();
+  const frame=now=>{if(vis){sm[0]+=(mx-sm[0])*.04;sm[1]+=(my-sm[1])*.04;gl.uniform2f(ur,cv.width,cv.height);gl.uniform1f(ut,reduce?8:(now-t0)/1000);gl.uniform2f(um,sm[0],1-sm[1]);gl.drawArrays(gl.TRIANGLE_STRIP,0,4)}requestAnimationFrame(frame)};
+  requestAnimationFrame(frame);
+ }
+}
+
+/* data */
+let D=null,sample='full',yk='abn5';
+fetch('data.json').then(r=>r.json()).then(d=>{D=d;init()}).catch(()=>{$('#regline').textContent='Could not load data.json. Open the site through a web server.'});
+
+function regs(){const k=sample==='full'?'full_sample':'core_2019_40_calls';return D.reg[k]}
+function pickReg(y,x){return regs().find(r=>r.y===y&&r.x.length===1&&r.x[0]===x)}
+function stats(){
+ const a=pickReg('abn_5d','hedge_per_1k'),b=pickReg('drawdown_5d_pct','hedge_per_1k'),q=D.reg.quintiles_within_ticker;
+ const fmtp=p=>p<0.001?'p < 0.001':'p = '+p.toFixed(3);
+ const items=sample==='full'?[
+  [a.coef.hedge_per_1k.toFixed(1)+'%','Change in 5 day excess return for each extra hedge word per 1,000 words ('+fmtp(a.p.hedge_per_1k)+', clustered by company).'],
+  [q.most_hedged_mean_abn_5d.toFixed(1)+'%','Average 5 day excess return after a company\'s most hedged calls (top fifth, '+q.most_hedged_n+' calls), versus '+(q.least_hedged_mean_abn_5d>0?'+':'')+q.least_hedged_mean_abn_5d.toFixed(1)+'% after its least hedged.'],
+  ['R² '+a.r2.toFixed(3),'Hedge density alone explains '+(a.r2*100).toFixed(1)+'% of the variation in 5 day moves across all '+a.n+' calls. Real, but small: tone is one input, not the whole story.']
+ ]:[
+  ['R² '+b.r2.toFixed(3),'In the 2019 core sample (10 companies x 4 quarters), hedge density explains '+(b.r2*100).toFixed(1)+'% of the worst 5 day drawdown ('+fmtp(b.p.hedge_per_1k)+').'],
+  [b.coef.hedge_per_1k.toFixed(1)+'%','Deeper 5 day drawdown for each extra hedge word per 1,000 words spoken on the call.'],
+  ['R² '+a.r2.toFixed(3),'Same sample, 5 day excess return: coefficient '+a.coef.hedge_per_1k.toFixed(1)+'% per hedge word ('+fmtp(a.p.hedge_per_1k)+').']
+ ];
+ $('#stats').innerHTML=items.map(([n,p])=>`<div class="stat reveal in"><div class="n">${esc(n)}</div><p class="muted">${esc(p)}</p></div>`).join('');
+}
+
+/* constellation */
+const cc=$('#consCanvas'),ctx=cc.getContext('2d'),tip=$('#tip');let pts=[],anim=0,hoverI=-1;
+function pointsData(){return D.calls.filter(c=>sample==='full'||c.d.startsWith('2019'))}
+function drawCons(progress=1){
+ const W=cc.clientWidth,H=cc.clientHeight,dpr=Math.min(devicePixelRatio||1,2);cc.width=W*dpr;cc.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
+ ctx.clearRect(0,0,W,H);
+ const data=pointsData(),ys=data.map(c=>c[yk]),xs=data.map(c=>c.h1k);
+ const pad={l:W<520?34:56,r:24,t:28,b:W<520?34:48};
+ const xmax=Math.max(...xs)*1.08,ymin=Math.min(...ys,0)*1.1,ymax=Math.max(...ys,0)*1.1||1;
+ const X=v=>pad.l+(v/xmax)*(W-pad.l-pad.r),Y=v=>pad.t+(ymax-v)/(ymax-ymin)*(H-pad.t-pad.b);
+ // faint grid
+ ctx.strokeStyle='rgba(255,255,255,.08)';ctx.lineWidth=1;ctx.fillStyle='rgba(255,255,255,.55)';ctx.font='12px Inter';
+ const step=Math.abs(ymax-ymin)>40?10:5;
+ for(let v=Math.ceil(ymin/step)*step;v<=ymax;v+=step){ctx.beginPath();ctx.moveTo(pad.l,Y(v));ctx.lineTo(W-pad.r,Y(v));ctx.stroke();ctx.fillText((v>0?'+':'')+v+'%',4,Y(v)+4)}
+ for(let v=0;v<=xmax;v+=W<520?1:.5){ctx.fillText(v.toFixed(1),X(v)-8,H-pad.b+18)}
+ ctx.strokeStyle='rgba(255,255,255,.35)';ctx.beginPath();ctx.moveTo(pad.l,Y(0));ctx.lineTo(W-pad.r,Y(0));ctx.stroke();
+ // regression line
+ const r=pickReg(yk==='abn5'?'abn_5d':'drawdown_5d_pct','hedge_per_1k');
+ if(r){const a=r.coef.const,b=r.coef.hedge_per_1k;const x2=xmax*progress;ctx.strokeStyle='rgba(255,215,122,.9)';ctx.lineWidth=2;ctx.setLineDash([6,6]);ctx.beginPath();ctx.moveTo(X(0),Y(a));ctx.lineTo(X(x2),Y(a+b*x2));ctx.stroke();ctx.setLineDash([]);
+  $('#regline').textContent=`Fitted line: ${yk==='abn5'?'5 day excess return':'5 day drawdown'} = ${a.toFixed(2)}% ${b<0?'−':'+'} ${Math.abs(b).toFixed(2)}% × hedge words per 1,000 · n = ${r.n} · R² = ${r.r2.toFixed(3)} · p = ${r.p.hedge_per_1k<0.001?'<0.001':r.p.hedge_per_1k.toFixed(3)} (clustered), ${r.p_hc3.hedge_per_1k<0.001?'<0.001':r.p_hc3.hedge_per_1k.toFixed(3)} (HC3)`}
+ // constellation lines within ticker
+ pts=data.map(c=>({c,x:X(c.h1k),y:Y(c[yk])}));
+ const by={};pts.forEach(p=>(by[p.c.t]=by[p.c.t]||[]).push(p));
+ ctx.strokeStyle='rgba(255,255,255,.07)';ctx.lineWidth=1;
+ Object.values(by).forEach(arr=>{ctx.beginPath();arr.forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));ctx.stroke()});
+ pts.forEach((p,i)=>{const k=Math.min(1,Math.max(0,progress*1.4-i/pts.length*.4));if(!k)return;const rad=(i===hoverI?6:2.6+Math.min(3,p.c.a.hedge_word_count/5))*k;
+  const g=ctx.createRadialGradient(p.x,p.y,0,p.x,p.y,rad*4);g.addColorStop(0,'rgba(255,215,122,.55)');g.addColorStop(1,'rgba(255,215,122,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(p.x,p.y,rad*4,0,7);ctx.fill();
+  ctx.fillStyle=i===hoverI?'#fff':'#ffd77a';ctx.beginPath();ctx.arc(p.x,p.y,rad,0,7);ctx.fill()});
+ ctx.fillStyle='rgba(255,255,255,.6)';ctx.fillText('hedge words per 1,000 →',W-pad.r-150,H-6);
+}
+function animateCons(){if(reduce){drawCons(1);return}const t0=performance.now();cancelAnimationFrame(anim);const go=n=>{const p=Math.min(1,(n-t0)/1400);drawCons(1-Math.pow(1-p,3));if(p<1)anim=requestAnimationFrame(go)};anim=requestAnimationFrame(go)}
+cc.addEventListener('pointermove',e=>{const r=cc.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;let best=-1,bd=400;pts.forEach((p,i)=>{const d=(p.x-x)**2+(p.y-y)**2;if(d<bd){bd=d;best=i}});
+ if(best!==hoverI){hoverI=best;drawCons(1)}
+ if(best>=0){const c=pts[best].c;tip.innerHTML=`<b>${esc(c.t)} · ${esc(c.d)}</b><br>Sentiment ${esc(c.a.overall_sentiment_score)} / 10<br>Hedge words ${esc(c.a.hedge_word_count)} (${esc(c.h1k)} per 1k)<br>5 day vs NASDAQ ${c.abn5>0?'+':''}${esc(c.abn5.toFixed(2))}%<br>Worst 5 day dip ${esc(c.dd5.toFixed(2))}%`;
+  tip.style.opacity=1;const tx=Math.min(pts[best].x+14,r.width-250),ty=Math.max(8,pts[best].y-90);tip.style.transform=`translate(${tx}px,${ty}px)`}else tip.style.opacity=0});
+cc.addEventListener('pointerleave',()=>{hoverI=-1;tip.style.opacity=0;drawCons(1)});
+cc.addEventListener('click',()=>{if(hoverI>=0){const c=pts[hoverI].c;select(c.t,c.d);document.getElementById('explore').scrollIntoView()}});
+
+/* heatmap */
+const colorFor=s=>{const stops=[[0,[35,64,184]],[3.5,[159,179,232]],[5,[243,230,198]],[7.5,[240,180,60]]];let a=stops[0],b=stops[stops.length-1];for(let i=0;i<stops.length-1;i++)if(s>=stops[i][0]&&s<=stops[i+1][0]){a=stops[i];b=stops[i+1]}const k=Math.max(0,Math.min(1,(s-a[0])/((b[0]-a[0])||1)));return`rgb(${a[1].map((v,i)=>Math.round(v+(b[1][i]-v)*k)).join(',')})`};
+function heat(){const by={};D.calls.forEach(c=>(by[c.t]=by[c.t]||[]).push(c));
+ $('#heat').innerHTML=Object.entries(by).map(([t,arr])=>`<div class="hrow"><div class="t">${esc(t)}</div><div class="cells">${arr.map(c=>`<button class="cell" style="background:${colorFor(c.a.overall_sentiment_score)}" data-t="${esc(c.t)}" data-d="${esc(c.d)}" title="${esc(c.t+' '+c.d+' · sentiment '+c.a.overall_sentiment_score)}" aria-label="${esc(c.t+' '+c.d)}"></button>`).join('')}</div></div>`).join('');
+ $('#heat').addEventListener('click',e=>{const b=e.target.closest('.cell');if(b)select(b.dataset.t,b.dataset.d)})}
+
+/* explorer */
+let curT='NVDA',curD=null;
+function select(t,d){curT=t;const arr=D.calls.filter(c=>c.t===t);curD=d&&arr.some(c=>c.d===d)?d:arr[arr.length-1].d;
+ $$('#tickers .pill').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===t));
+ $('#dateSel').innerHTML=arr.map(c=>`<option ${c.d===curD?'selected':''} value="${esc(c.d)}">${esc(c.d)}${c.fmt==='brief'?' (Q&A only)':''}</option>`).join('');
+ $$('.cell').forEach(b=>b.classList.toggle('on',b.dataset.t===t&&b.dataset.d===curD));
+ render()}
+function gauge(v){const ang=Math.PI*(1-v/10),cx=150,cy=140,R=110;const x=cx+R*Math.cos(ang),y=cy-R*Math.sin(ang);
+ $('#gauge').innerHTML=`<defs><linearGradient id="gg" x1="0" x2="1"><stop offset="0" stop-color="#2340b8"/><stop offset=".5" stop-color="#f3e6c6"/><stop offset="1" stop-color="#f0b43c"/></linearGradient></defs>
+ <path d="M40 140 A110 110 0 0 1 260 140" fill="none" stroke="url(#gg)" stroke-width="18" stroke-linecap="round"/>
+ <circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="12" fill="#0b1030" stroke="#fff" stroke-width="4"/>
+ <text x="150" y="118" text-anchor="middle" font-family="Cormorant Garamond,serif" font-size="54" font-weight="600" fill="#0b1030">${esc(v.toFixed(1))}</text>
+ <text x="150" y="146" text-anchor="middle" font-family="Inter" font-size="13" fill="#5b6390">sentiment out of 10</text>
+ <text x="40" y="158" text-anchor="middle" font-family="Inter" font-size="11" fill="#5b6390">dire</text><text x="260" y="158" text-anchor="middle" font-family="Inter" font-size="11" fill="#5b6390">exuberant</text>`}
+function render(){const c=D.calls.find(x=>x.t===curT&&x.d===curD);if(!c)return;const a=c.a;
+ $('#exTitle').innerHTML=`${esc(c.t)} <em>${esc(new Date(c.d+'T12:00:00').toLocaleDateString('en-GB',{month:'short',year:'numeric'}))}</em>`;
+ gauge(a.overall_sentiment_score);
+ const nice=s=>String(s).replace(/_/g,' ');
+ $('#kv').innerHTML=[['Guidance',nice(a.guidance_direction)],['Capex tone',nice(a.capex_tone)],['Q&A defensiveness',a.q_and_a_defensiveness_score.toFixed(1)+' / 10'],['Forward looking',nice(a.forward_looking_specificity)],['Hedge words',a.hedge_word_count],['Per 1,000 words',c.h1k]].map(([k,v])=>`<div><span>${esc(k)}</span><strong>${esc(v)}</strong></div>`).join('');
+ const tb=a.tone_breakdown;$('#toneBar').innerHTML=`<i style="width:${tb.positive}%;background:#f0b43c"></i><i style="width:${tb.neutral}%;background:#e4dccb"></i><i style="width:${tb.cautious}%;background:#2340b8"></i>`;
+ $('#toneLbl').textContent=`${tb.positive}% positive · ${tb.neutral}% neutral · ${tb.cautious}% cautious`;
+ const hw=Object.entries(c.hw||{});$('#hedgeChips').innerHTML=hw.length?hw.sort((x,y)=>y[1]-x[1]).map(([w,n])=>`<span class="chip">${esc(w)} × ${esc(n)}</span>`).join(''):'<span class="chip">none</span>';
+ $('#quotes').innerHTML=a.top_three_cautious_phrases.length?a.top_three_cautious_phrases.map(q=>`<blockquote>“${esc(q.quote)}”<cite>${esc(q.speaker)}${q.timestamp?' · '+esc(q.timestamp):''}</cite></blockquote>`).join(''):'<p class="muted">No strongly cautious sentences found.</p>';
+ $('#shift').textContent=a.biggest_narrative_shift_vs_prior_quarter;
+ const f=v=>(v>0?'+':'')+v.toFixed(2)+'%';
+ $('#rets').innerHTML=[['Next day',f(c.abn1)],['5 days',f(c.abn5)],['Worst 5 day dip',f(c.dd5)]].map(([k,v])=>`<div><span>${k}</span><strong style="color:${v.startsWith('-')?'#2340b8':'#a8700a'}">${v}</strong></div>`).join('');
+ $('#raw').textContent=JSON.stringify(a,null,2)}
+
+function init(){stats();heat();
+ const ts=[...new Set(D.calls.map(c=>c.t))];$('#tickers').innerHTML=ts.map(t=>`<button class="pill" data-t="${esc(t)}" aria-pressed="false">${esc(t)}</button>`).join('');
+ $('#tickers').addEventListener('click',e=>{const b=e.target.closest('.pill');if(b)select(b.dataset.t)});
+ $('#dateSel').addEventListener('change',e=>select(curT,e.target.value));
+ select('NVDA');
+ new ResizeObserver(()=>drawCons(1)).observe(cc);
+ new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){animateCons();o.disconnect()}},{threshold:.3}).observe(cc);
+ $$('[data-s]').forEach(b=>b.addEventListener('click',()=>{sample=b.dataset.s;$$('[data-s]').forEach(x=>x.setAttribute('aria-pressed',x===b));stats();animateCons()}));
+ $$('[data-y]').forEach(b=>b.addEventListener('click',()=>{yk=b.dataset.y;$$('[data-y]').forEach(x=>x.setAttribute('aria-pressed',x===b));animateCons()}));
+}
+
+/* in-browser lexicon engine (mirror of src/score_lexicon.py, simplified) */
+let LEX=null;fetch('lexicon.json').then(r=>r.json()).then(l=>{LEX={pos:new Set(l.pos),neg:new Set(l.neg),unc:new Set(l.unc)}});
+const HEDGE=/\b(challenging|headwinds?|softness|uncertaint(?:y|ies)|cautious|normali[sz]ation|elongated|mixed|choppy|transitory)\b/gi;
+const DEFL=/(we (?:don't|do not|won't|will not) (?:guide|comment|break (?:that|it) out|disclose|provide|give|get into|talk about|speculate|share)|not going to (?:comment|get into|speculate|provide|give|break)|too early to|(?:can't|cannot) (?:comment|say|speculate|get into|share|give)|(?:i'd|we'd) rather not|not something (?:we|that we)|hard to (?:say|predict)|won't comment)/i;
+const BOIL=/forward-looking statements|safe harbor|risk factors|form 10-k|reconciliation|non-gaap|webcast|replay|operator instructions/i;
+function analyze(raw){
+ const txt=raw.replace(/<Sync[^>]*\/>/g,'');const lines=txt.split(/\r?\n/);const turns=[];let sec='presentation',corp=new Set(),inCorp=false;
+ for(const l of lines){const s=l.trim();if(/^corporate participants/i.test(s)){inCorp=true;continue}if(/^conference call particip/i.test(s))inCorp=false;if(inCorp&&s.startsWith('* '))corp.add(s.slice(2).toLowerCase())}
+ for(let i=0;i<lines.length;i++){const s=lines[i].trim();if(/^questions and answers$/i.test(s))sec='qa';
+  if(/^-{20,}$/.test(s)&&i+2<lines.length&&/^-{20,}$/.test(lines[i+2].trim())){const m=lines[i+1].trim().match(/^([^,\[]+?)(?:,\s*(.+?))?\s*\[\d+\]$/);if(m){let j=i+3,b=[];while(j<lines.length&&!/^[-=]{20,}$/.test(lines[j].trim())){b.push(lines[j].trim());j++}
+   const name=m[1].trim(),role=/^operator$/i.test(name)?'operator':corp.has(name.toLowerCase())?'management':'analyst';turns.push({sec,name,role,text:b.join(' ')});i=j-1}}}
+ const structured=turns.length>3;if(!structured)turns.push({sec:'presentation',name:'Management',role:'management',text:txt});
+ const mg=turns.filter(t=>t.role==='management');const sents=[];mg.forEach(t=>t.text.split(/(?<=[.!?])\s+/).forEach(s=>{if(s.trim()&&!BOIL.test(s))sents.push({spk:t.name,s:s.trim()})}));
+ const words=t=>t.toLowerCase().match(/[a-z][a-z\-']+/g)||[];const mw=sents.flatMap(x=>words(x.s));const n=Math.max(mw.length,1);
+ let pos=0,neg=0,unc=0;mw.forEach(w=>{if(LEX.pos.has(w))pos++;if(LEX.neg.has(w))neg++;if(LEX.unc.has(w))unc++});
+ const allText=turns.filter(t=>t.role!=='operator').map(t=>t.text).join(' ');const hedge=(allText.match(HEDGE)||[]).length;
+ const net=(pos-1.25*neg-.5*unc)/n*100;const sentiment=+(10/(1+Math.exp(-(net-1.5)/1.4))).toFixed(2);
+ const tone={positive:0,neutral:0,cautious:0};sents.forEach(x=>{const w=words(x.s);const p=w.filter(v=>LEX.pos.has(v)).length;const q=w.filter(v=>LEX.neg.has(v)||LEX.unc.has(v)).length+(x.s.match(HEDGE)||[]).length;tone[p>q?'positive':q>p?'cautious':'neutral']++});
+ const tot=Math.max(sents.length,1);const tb={positive:+(100*tone.positive/tot).toFixed(1),cautious:+(100*tone.cautious/tot).toFixed(1)};tb.neutral=+(100-tb.positive-tb.cautious).toFixed(1);
+ const J=sents.map(x=>x.s).join(' ');
+ const guidance=/\b(withdraw\w*|suspend\w*|pull\w*) (?:our |the |its )?(?:full[- ]year |annual |financial )?(?:guidance|outlook)|not (?:providing|giving|issuing) (?:any )?(?:guidance|an outlook)/i.test(J)?'withdrawn':/lower(?:ed|ing)? (?:our |the )?(?:full[- ]year |annual )?(?:guidance|outlook|forecast)/i.test(J)?'lowered':/rais(?:e|ed|ing) (?:our |the )?(?:full[- ]year |annual )?(?:guidance|outlook|forecast)/i.test(J)?'raised':sents.some(x=>/\b(guidance|outlook|expect\w*|range)\b/i.test(x.s)&&/(\$\s?\d|\d+(?:\.\d+)?\s?(?:%|percent|billion|million))/i.test(x.s))?'reaffirmed':'not_provided';
+ const fwd=sents.filter(x=>/\b(expect|guidance|outlook|anticipate|forecast)\w*/i.test(x.s));
+ const spec=fwd.some(x=>/(\$\s?\d|\d+(?:\.\d+)?\s?(?:%|percent|billion|million|basis points))/i.test(x.s))?'quantitative_guidance':guidance==='withdrawn'?'refused_to_guide':'qualitative_only';
+ const cap=sents.filter(x=>/\b(capex|capital expenditures?|capital spending|capital investments?|capacity expansion)\b/i.test(x.s));
+ const up=cap.filter(x=>/\b(increas\w*|higher|accelerat\w*|ramp\w*|step(?:ped)? up|expand\w*)\b/i.test(x.s)).length,dn=cap.filter(x=>/\b(decreas\w*|lower|reduc\w*|declin\w*|moderat\w*|cut\w*)\b/i.test(x.s)).length;
+ const capex=cap.some(x=>/\b(pause\w*|defer\w*|delay\w*|halt\w*)\b/i.test(x.s))?'paused':up>dn+1?'accelerating':dn>up?'decelerating':'maintained';
+ const ans=turns.filter(t=>t.sec==='qa'&&t.role==='management');const share=ans.filter(t=>DEFL.test(t.text)).length/Math.max(ans.length,1);const short=ans.filter(t=>t.text.split(/\s+/).length<40).length/Math.max(ans.length,1);
+ const defensive=ans.length?+Math.min(10,10*(.8*share/.4+.2*short)).toFixed(2):null;
+ const ranked=sents.map(x=>{const w=words(x.s);const h=x.s.match(HEDGE)||[];const sc=2*h.length+w.filter(v=>LEX.neg.has(v)).length+.5*w.filter(v=>LEX.unc.has(v)).length;return{...x,sc,w:x.s.split(/\s+/)}}).filter(x=>x.sc>=2&&x.w.length>=8).sort((a,b)=>b.sc-a.sc).slice(0,3)
+  .map(x=>{let idx=x.w.findIndex(v=>/challenging|headwind|softness|uncertain|cautious|normali|elongated|mixed|choppy|transitory/i.test(v));if(idx<0)idx=x.w.findIndex(v=>LEX.neg.has(v.toLowerCase().replace(/[^a-z\-']/g,'')));idx=Math.max(idx,0);const lo=Math.max(0,Math.min(idx-7,x.w.length-15));return{quote:x.w.slice(lo,lo+15).join(' '),speaker:x.spk,timestamp:null}});
+ return{overall_sentiment_score:sentiment,tone_breakdown:tb,hedge_word_count:hedge,guidance_direction:guidance,capex_tone:capex,q_and_a_defensiveness_score:defensive,top_three_cautious_phrases:ranked,forward_looking_specificity:spec,biggest_narrative_shift_vs_prior_quarter:'Needs the prior quarter transcript; run src/run_pipeline.py for this field.'}}
+$('#run').addEventListener('click',()=>{const t=$('#txt').value.trim();if(!LEX){$('#labMsg').textContent='Word lists still loading, try again in a second.';return}if(t.split(/\s+/).length<50){$('#labMsg').textContent='Paste at least a few paragraphs.';return}
+ try{$('#out').textContent=JSON.stringify(analyze(t),null,2);$('#labMsg').textContent='Done.'}catch(err){$('#labMsg').textContent='Could not read that text: '+err.message}});
+$('#load').addEventListener('click',()=>{$('#labMsg').textContent='Loading...';fetch('sample_call.txt').then(r=>r.text()).then(t=>{$('#txt').value=t;$('#labMsg').textContent='Loaded. Press Analyze.'}).catch(()=>{$('#labMsg').textContent='Could not load the sample.'})});
+$('#copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('#out').textContent);$('#labMsg').textContent='Copied.'}catch{$('#labMsg').textContent='Copy blocked here, select the text instead.'}});
+}
+</script>
+</body>
+</html>
