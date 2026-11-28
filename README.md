@@ -2,7 +2,7 @@
 
 Does management sound nervous, and does the market punish it? This project reads 188 earnings call transcripts from 10 large tech companies (2016 to 2020), scores each call for confidence and hedging, and regresses those scores against the stock's move versus the NASDAQ in the days after the call.
 
-**Live site:** open `docs/index.html` through any web server, or enable GitHub Pages on the `docs/` folder.
+**Live site:** https://kaushik899.github.io/earnings-call-sentiment-analyzer/
 
 ## What I found
 
